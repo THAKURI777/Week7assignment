@@ -1,0 +1,25 @@
+{
+  "info": {
+    "_postman_id": "486bd8d1-dc61-4ca1-90a8-232a89d29b22",
+    "name": "Collaborative To-Do List REST API",
+    "description": "CRUD requests for the local SQLite-backed task API. Create a task first and copy its id into the taskId collection variable before running the remaining item requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "taskId", "value": "replace-with-created-task-id" }
+  ],
+  "item": [
+    { "name": "Health check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Create task (201)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Prepare API demonstration\",\n  \"description\": \"Show each REST operation\",\n  \"dueDate\": \"2027-01-15T10:00:00.000Z\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/tasks" } },
+    { "name": "Create invalid task (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"   \"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/tasks" } },
+    { "name": "Read all tasks (200)", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks" } },
+    { "name": "Filter completed tasks (200)", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks?completed=true" } },
+    { "name": "Read one task (200)", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/{{taskId}}" } },
+    { "name": "Patch task (200)", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"isCompleted\": true\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/tasks/{{taskId}}" } },
+    { "name": "Replace task (PUT, 200)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Prepare API demonstration\",\n  \"description\": \"Updated task details\",\n  \"isCompleted\": true,\n  \"dueDate\": \"2027-01-15T10:00:00.000Z\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/tasks/{{taskId}}" } },
+    { "name": "Read missing task (404)", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/00000000-0000-4000-8000-000000000000" } },
+    { "name": "Delete task (204)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tasks/{{taskId}}" } },
+    { "name": "Verify deleted task (404)", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/{{taskId}}" } }
+  ]
+}
