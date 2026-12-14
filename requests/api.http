@@ -1,0 +1,56 @@
+@baseUrl = http://localhost:3000
+@taskId = replace-with-id-from-create-response
+
+### Health check
+GET {{baseUrl}}/health
+
+### CREATE: valid task (201)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Prepare API demonstration",
+  "description": "Show each REST operation",
+  "dueDate": "2027-01-15T10:00:00.000Z"
+}
+
+### CREATE: validation error (400)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{ "title": "   " }
+
+### READ ALL (200)
+GET {{baseUrl}}/api/tasks
+
+### READ ALL filtered (200)
+GET {{baseUrl}}/api/tasks?completed=true
+
+### READ ONE (200; replace @taskId above)
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### UPDATE (PATCH, 200)
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{ "isCompleted": true }
+
+### UPDATE (PUT full replacement, 200)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Prepare API demonstration",
+  "description": "Completed REST walkthrough",
+  "isCompleted": true,
+  "dueDate": "2027-01-15T10:00:00.000Z"
+}
+
+### Missing task (404)
+GET {{baseUrl}}/api/tasks/00000000-0000-4000-8000-000000000000
+
+### DELETE (204)
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
+
+### Verify deleted task (404)
+GET {{baseUrl}}/api/tasks/{{taskId}}

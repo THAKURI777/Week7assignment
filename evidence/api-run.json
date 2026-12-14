@@ -1,0 +1,27 @@
+{
+  "task": {
+    "id": "1c9868f9-ae1b-4f54-b77a-850ce632ccc4",
+    "title": "API verification task",
+    "description": "Temporary task used to verify the live endpoints",
+    "isCompleted": false,
+    "dueDate": "2027-01-15T10:00:00.000Z",
+    "createdAt": "2026-12-11T14:36:54.669Z",
+    "updatedAt": "2026-12-11T14:36:54.669Z"
+  },
+  "results": {
+    "health": 200,
+    "create": 201,
+    "list": 200,
+    "filter": 200,
+    "readOne": 200,
+    "patch": 200,
+    "patchUpdatedCompletion": true,
+    "put": 200,
+    "putResetsOmittedFields": true,
+    "invalidTitle": 400,
+    "missingTask": 404,
+    "delete": 204,
+    "deletedTask": 404,
+    "malformedJson": 400
+  }
+}
